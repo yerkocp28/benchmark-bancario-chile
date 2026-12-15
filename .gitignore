@@ -1,0 +1,21 @@
+# Entornos
+.venv/
+venv/
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Sistema operativo y editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Credenciales locales: nunca se suben al repositorio
+api_banco_central.txt
+*credencial*
+*.key

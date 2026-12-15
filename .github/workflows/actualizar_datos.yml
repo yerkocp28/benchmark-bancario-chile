@@ -1,0 +1,50 @@
+name: Actualizar datos
+
+# Los bancos reportan una vez al mes: el día 20 de cada mes se descargan los últimos meses y se rearma el panel.
+# Requiere los secretos BCCH_TOKEN (Banco Central) y CMF_API_KEY (CMF), ambos gratuitos.
+on:
+  schedule:
+    - cron: "0 12 20 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: actualizar-datos
+  cancel-in-progress: false
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+
+      - name: Descargar datos y armar el panel
+        env:
+          BCCH_TOKEN: ${{ secrets.BCCH_TOKEN }}
+          CMF_API_KEY: ${{ secrets.CMF_API_KEY }}
+        run: python -m benchmark.actualizar
+
+      - name: Pruebas
+        run: pytest -q
+
+      - name: Guardar los datos nuevos
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add datos/
+          if git diff --cached --quiet; then
+            echo "Sin datos nuevos."
+          else
+            git commit -m "Actualiza los datos al $(date -u +%Y-%m-%d)"
+            git push
+          fi

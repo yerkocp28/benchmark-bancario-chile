@@ -1,0 +1,8 @@
+shiny>=1.4
+numpy>=2.0
+pandas>=2.2
+scipy>=1.13
+requests>=2.32
+pytest>=8.0
+# Paquete propio: clientes de las APIs del Banco Central y de la CMF.
+dsaplicado @ git+https://github.com/yerkocp28/Data_Science_Aplicado.git

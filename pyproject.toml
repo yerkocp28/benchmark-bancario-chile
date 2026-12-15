@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "benchmark"
+version = "0.1.0"
+description = "Benchmark interactivo de la banca chilena: rentabilidad, eficiencia, riesgo, solvencia y modelo de negocio de cada banco frente a sus pares."
+authors = [{ name = "Yerko Carreño" }]
+requires-python = ">=3.10"
+license = "MIT"
+
+[tool.setuptools.packages.find]
+include = ["benchmark"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
